@@ -6,41 +6,21 @@
   <img src="docs/images/fo3_goty_800x600.jpg" alt="Fallout 3: Game of the Year Edition" width="800" height="600">
 </p>
 
-## About
-
-Project G.E.C.K., a native recompilation of Fallout 3 for the Nintendo Switch.
 
 ## Description
 
-Project G.E.C.K. turns the **Xbox 360 version** of Fallout 3 into a native program. The game's PowerPC code is translated
+Project G.E.C.K. is a native recompilation of Fallout 3 for the Nintendo Switch, built from your own Xbox 360 discs. The game's PowerPC code is translated
 ahead of time into C++, compiled for the Switch's ARM CPU, and runs on a Direct3D-level renderer on top of the Switch's
-deko3d graphics API. There is no emulator in between. The same sources also build a Linux PC version, which we use for
+deko3d graphics API. There is no emulator. The same sources also build a Linux PC version, which we use for
 testing and for capturing shaders.
 
 It was built around the **Game of the Year Edition** (the base game, Title Update 3 and the five DLC packages). The base game and
 Title Update 3 are what we tested. The DLC packages are **untested**, but they load and install on start-up without issue.
 
-### How it was built
-
-- **Recompilation:** the [ReXGlue SDK](https://github.com/rexglue/rexglue-sdk) translates the game's `default.xex` (with the
-  Title Update 3 patch applied) into C++. Project-specific settings, including the function list and the code-size "diet"
-  options, live in `overlay/app/config/`.
-- **Ultimate base:** the Switch port is built on the *ultimate base* shared by **ChanseyIsTheBest**
-  ([renut_nx_ultimate_base](https://github.com/ChanseyIsTheBest/renut_nx_ultimate_base)): an SDK fork with a Horizon (Switch)
-  layer, the reNut Direct3D-level renderer with a deko3d back end, the post-codegen optimisation passes and the
-  profile-guided optimisation (PGO) workflow. This repository holds **only what we changed or added on top of one
-  pinned commit of that base** (the `overlay/` folder); the scripts fetch the base and lay the overlay over it.
-- **Fallout 3 specific work:** the function list, a guard against a stale-object crash on world changes, machine-optimised
-  "hot" copies of the busiest functions, save-game thumbnails, Switch button labels, DLC installation, and a set of
-  tuned render options.
-- **Two builds from one source:** a PC build (Linux, Vulkan) and the Switch build (devkitA64, deko3d). The release NRO is built
-  with PGO (one 20-minute profile recorded on a Switch) and LTO.
-
 ### This repository contains no game files
 
-No game code, art, audio, shaders, saves or other game data is in this repository, and none must ever be added. You need
-your own discs, and the scripts extract everything from them locally. The `game/` and `build-tree/` folders the
-scripts create are git-ignored.
+No game code, art, audio, shaders, saves or other game data is in this repository. You need
+your own discs, and the scripts extract everything from them locally. 
 
 The discs this was built and tested with (SHA-256 of the `.iso` files):
 
@@ -103,7 +83,7 @@ The release build ships with these settings (`config/fo3.toml`, annotated line b
 | Scene buffers | 32-bit (R11G11B10 float) | half the memory traffic of 64-bit, not bit-exact |
 | Early depth test | on | the lit world shaders test depth before shading where the draw cannot discard |
 | Frames ahead | 2 | the game may run two frames ahead of the render thread |
-| CPU | 4 game cores | the helper threads go to the system core. The fourth core needs the base's *forwarder* (program id `054F0FE65C37D000`, NPDM in the base's `tools/forwarder/`); launched as plain homebrew the game runs on the three cores homebrew gets, and the numbers below were measured **with** the forwarder |
+| CPU | 4 game cores | the helper threads go to the system core. The fourth core *needs* a *forwarder*; launched as plain homebrew the game runs on the three cores homebrew gets, and the numbers below were measured **with** the forwarder |
 | Frame cap | off | the display refresh is the limit |
 
 **How it performs** (Switch, handheld mode, 1280x720 display, release build with these settings):
@@ -134,7 +114,7 @@ The repository holds the overlay and the scripts. Two branches carry the build s
 
 ### Common steps (both targets)
 
-Needs a **Linux x86-64** machine with glibc 2.38 or newer (Debian 13, Ubuntu 24.04, Fedora 40, Arch and the like),
+Needs a **Linux x86-64** machine with glibc 2.38 or newer (Debian 13, Ubuntu 24.04, Fedora 40, Arch, etc.),
 **clang 20** with GCC 14's libstdc++ headers, `cmake` 3.25 or newer, `ninja`, `git`, `python3` with `numpy`, `Pillow` and `xxhash`,
 and `glslang-tools` (`glslangValidator`). Older distributions work with a private newer glibc: see the notes in
 `scripts/common.sh` (`GECK_GLIBC`, `GECK_LDFLAGS`, `GECK_GCC_INSTALL_DIR`). We tested on Debian 12 that way and have **not**
