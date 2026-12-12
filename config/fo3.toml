@@ -1,0 +1,27 @@
+# Project G.E.C.K. - settings for sdmc:/switch/fo3/fo3.toml (next to fo3.nro). Delete the file to get the built-in defaults.
+# These are the settings of the release build, tested handheld.
+
+# --- Picture -----------------------------------------------------------------------------------------------
+# The 3D image is drawn at 480 lines and scaled up to the display's 720 lines; the HUD, menus and text stay at full size.
+banjo_renut_render_height_handheld = 480
+# How the 3D image is scaled up: 0 bilinear (cheapest), 2 FSR 1 Full (EASU + RCAS sharpening: the best looking, ~4 ms GPU),
+# 5 FSR 1 Lite (EASU only: a little softer, ~2.5 ms).
+banjo_renut_upscale_filter = 2
+# 2x multisampling on the game's own targets (1 = off, 4 = the console's 4x).
+msaa_level = 2
+# SMAA runs once a frame, right after this pixel shader: the final composite before the HUD.
+banjo_renut_smaa_after_ps = "6CCC50CFFD132933"
+# 32-bit (R11G11B10 float) scene buffers instead of 64-bit: half the memory traffic, not bit-exact.
+renut_format_7e3_rg11b10 = true
+
+# --- Speed -------------------------------------------------------------------------------------------------
+# The lit world shaders test depth before they run where the draw cannot discard.
+fo3_early_opaque = true
+# The game may run this many frames ahead of the render thread.
+rr6_frames_ahead = 2
+# Game threads on all four cores; the system core for the helper threads.
+banjo_system_core = 2
+# Renderer ideas of the base that measured worse for this game stay off.
+ssasr_renut_host50_off = "2,45,320,323,360,361"
+# Off: the display's refresh is the limit. ("Game" would hold the game at its own 30 fps interval.)
+frame_cap = "Off"

@@ -1,0 +1,1 @@
+# fo3: no hand-written natives (the Katamari list is in hand.txt.katamari; its addresses are other functions here).

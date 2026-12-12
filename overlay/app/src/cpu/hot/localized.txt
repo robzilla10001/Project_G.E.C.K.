@@ -1,0 +1,2 @@
+# fo3: the hand-picked localized copies: none yet (the Katamari list is in localized.txt.katamari). The copies come from
+# localized_bulk.txt, written by tools/switch_hot_bulk.py from console profiles (work/fo3_hot_root).

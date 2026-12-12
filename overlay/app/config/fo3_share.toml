@@ -1,0 +1,30 @@
+# fo3-diet: functions whose registers are shared with their parent (read_before_write.py on the diet codegen).
+[functions]
+"0x827EC110" = { share_registers = true }
+"0x82B5E044" = { share_registers = true }
+"0x82C716D8" = { share_registers = true }
+"0x82C76858" = { share_registers = true }
+"0x82C78710" = { share_registers = true }
+"0x82C7AC88" = { share_registers = true }
+"0x82C7C828" = { share_registers = true }
+"0x82C7DBB8" = { share_registers = true }
+"0x82C8BE50" = { share_registers = true }
+"0x82C92EA8" = { share_registers = true }
+"0x82C94C18" = { share_registers = true }
+"0x82CB5030" = { share_registers = true }
+"0x82CC4BB0" = { share_registers = true }
+"0x82CC51B8" = { share_registers = true }
+"0x82CCB4D0" = { share_registers = true }
+"0x82CCDC68" = { share_registers = true }
+"0x82CDD7F0" = { share_registers = true }
+"0x82CE76B0" = { share_registers = true }
+"0x82CF2700" = { share_registers = true }
+"0x82CF3810" = { share_registers = true }
+"0x82CF5CA8" = { share_registers = true }
+"0x82CF6B70" = { share_registers = true }
+"0x82CF71A0" = { share_registers = true }
+"0x82D00930" = { share_registers = true }
+"0x82D011F0" = { share_registers = true }
+"0x82D04570" = { share_registers = true }
+"0x82D2BE88" = { share_registers = true }
+"0x82D4E4D0" = { share_registers = true }

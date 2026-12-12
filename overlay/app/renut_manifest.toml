@@ -1,0 +1,14 @@
+# fo3 (use6 rebase, 2026-11-30): Fallout 3 (TU3). The project keeps the base's internal name "renut" (generated/renut_*.h, the renut /
+# renut_recomp targets: the base's post-codegen passes and its hot-copy sources name them); the NRO and the SD folder are fo3.
+[project]
+name = "renut"
+sdk_version = "0.10.0"
+
+[entrypoint]
+file_path = "assets/default.xex"
+out_directory_path = "generated"
+includes = [
+ "config/fo3_funcs.toml",
+ "config/fo3_diet.toml",
+ "config/fo3_share.toml",
+]

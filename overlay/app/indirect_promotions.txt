@@ -1,0 +1,1 @@
+# fo3: no promoted indirect-call sites yet (tools/indirect_calls.py makes this list from a PC census of this game).

@@ -1,0 +1,9 @@
+#!/bin/sh
+# Linux wrapper for the bundled DXC (dxc-linux.real). The binary needs glibc 2.38 or newer.
+# On a distribution older than that, point GECK_GLIBC at a directory holding a newer glibc
+# (the folder with ld-linux-x86-64.so.2 in it) and the wrapper runs DXC through that loader.
+D=$(cd "$(dirname "$0")" && pwd)
+if [ -n "$GECK_GLIBC" ]; then
+  exec "$GECK_GLIBC/ld-linux-x86-64.so.2" --library-path "$D/../../lib/x64:$GECK_GLIBC" "$D/dxc-linux.real" "$@"
+fi
+LD_LIBRARY_PATH="$D/../../lib/x64${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" exec "$D/dxc-linux.real" "$@"
